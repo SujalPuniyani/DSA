@@ -1,0 +1,30 @@
+class Solution:
+    def friendRequests(self, n: int, restrictions: list[list[int]], requests: list[list[int]]) -> list[bool]:
+        parent = list(range(n))
+
+        def find(x):
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]   # path compression
+                x = parent[x]
+            return x
+
+        result = []
+        for u, v in requests:
+            pu, pv = find(u), find(v)
+            if pu == pv:
+                result.append(True)
+                continue
+
+            ok = True
+            for x, y in restrictions:
+                px, py = find(x), find(y)
+                # after merging pu and pv, x and y would share a group
+                if (px == pu and py == pv) or (px == pv and py == pu):
+                    ok = False
+                    break
+
+            if ok:
+                parent[pu] = pv
+            result.append(ok)
+
+        return result
