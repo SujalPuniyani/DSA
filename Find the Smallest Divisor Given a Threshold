@@ -1,0 +1,23 @@
+class Solution:
+    def smallestDivisor(self, nums: list[int], threshold: int) -> int:
+        low, high = 1, max(nums)
+        ans = 0
+        
+        while low <= high:
+            mid = (low + high) // 2
+            sumx = 0
+            for i in range(len(nums)):
+                x = nums[i] // mid
+                if nums[i] % mid != 0:
+                    sumx += x + 1
+                else:
+                    sumx += x
+
+            if sumx <= threshold :
+                ans = mid
+                high = mid - 1
+            else:
+                low = mid + 1
+
+        return ans 
+
