@@ -1,0 +1,30 @@
+''' Linked List Node Structure
+# Node Class
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+'''
+class ll:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        
+    def append(self, data):
+        new_node = Node(data)
+        if self.head == None:
+            self.head = new_node
+            self.tail = new_node    
+        else:
+            self.tail.next = new_node
+            self.tail = new_node
+            
+class Solution:
+    def arrayToList(self, arr: list[int]) -> 'Node':
+        # code here
+        sll = ll()
+        for i in arr:
+            sll.append(i)
+        
+        return sll.head
+        
