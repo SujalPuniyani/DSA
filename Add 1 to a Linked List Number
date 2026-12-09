@@ -1,0 +1,32 @@
+''' structure of linked list Node
+class Node:
+    def __init__(self, data):   # data -> value stored in node
+        self.data = data
+        self.next = None
+'''
+class Solution:
+    def addOne(self,head):
+        # code here
+        dummy = Node(0)
+        dummy.next = head
+        
+        last = dummy
+        curr = head
+        
+        while curr:
+            if curr.data != 9:
+                last = curr
+            curr = curr.next
+        
+        last.data += 1
+        curr = last.next
+        
+        while curr:
+            curr.data = 0
+            curr = curr.next
+        
+        if dummy.data == 1:
+            return dummy
+        
+        return head
+        
