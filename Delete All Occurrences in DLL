@@ -8,18 +8,16 @@
 class Solution:
     def deleteAllOccurOfX(self, head, x):
         # code here
-        if head.next == None and head.data == x:
-            return None
         curr = head
         while curr:
             if curr.data == x:
-                if curr.prev == None:
-                    head = curr.next
-                    curr.next.prev = None
-                elif curr.next != None:
+                if curr.prev:
                     curr.prev.next = curr.next
-                    curr.next.prev = curr.prev
                 else:
-                    curr.prev.next = None
+                    head = curr.next
+                if curr.next:
+                    curr.next.prev = curr.prev
+                
             curr = curr.next
+            
         return head
