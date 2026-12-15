@@ -1,0 +1,25 @@
+# Structure of the doubly linked list Node 
+# class Node:
+#     def __init__(self, x):
+#         self.data = x
+#         self.next = None
+#         self.prev = None
+
+class Solution:
+    def deleteAllOccurOfX(self, head, x):
+        # code here
+        if head.next == None and head.data == x:
+            return None
+        curr = head
+        while curr:
+            if curr.data == x:
+                if curr.prev == None:
+                    head = curr.next
+                    curr.next.prev = None
+                elif curr.next != None:
+                    curr.prev.next = curr.next
+                    curr.next.prev = curr.prev
+                else:
+                    curr.prev.next = None
+            curr = curr.next
+        return head
