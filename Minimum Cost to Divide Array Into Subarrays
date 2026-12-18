@@ -1,0 +1,17 @@
+class Solution:
+    def minimumCost(self, nums: List[int], cost: List[int], k: int) -> int:
+        n = len(nums)
+        sn = [0] * (n + 1)          # prefix sums of nums
+        sc = [0] * (n + 1)          # prefix sums of cost
+        for i in range(n):
+            sn[i + 1] = sn[i] + nums[i]
+            sc[i + 1] = sc[i] + cost[i]
+        total = sc[n]
+
+        dp = [float('inf')] * (n + 1)   # dp[r] = best cost for first r elements
+        dp[0] = 0
+        for r in range(1, n + 1):
+            for l in range(r):          # last segment covers elements l+1 .. r
+                dp[r] = min(dp[r],
+                            dp[l] + sn[r] * (sc[r] - sc[l]) + k * (total - sc[l]))
+        return dp[n]
