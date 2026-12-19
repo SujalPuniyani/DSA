@@ -1,0 +1,16 @@
+class Solution:
+    def isPrefixString(self, s: str, words: list[str]) -> bool:
+        current = []
+        current_len = 0
+        target_len = len(s)
+        
+        for word in words:
+            current.append(word)
+            current_len += len(word)
+            
+            if current_len == target_len:
+                return "".join(current) == s
+            elif current_len > target_len:
+                return False
+                
+        return False
