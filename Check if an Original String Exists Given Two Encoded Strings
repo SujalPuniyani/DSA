@@ -1,0 +1,38 @@
+
+class Solution:
+    def possiblyEquals(self, s1: str, s2: str) -> bool:
+        n, m = len(s1), len(s2)
+
+        @lru_cache(None)
+        def dfs(i, j, diff):            # diff = covered by s1 - covered by s2
+            if i == n and j == m:
+                return diff == 0
+
+            if i < n and s1[i].isdigit():          # read a number in s1
+                num = 0
+                for k in range(i, min(n, i + 3)):
+                    if not s1[k].isdigit():
+                        break
+                    num = num * 10 + int(s1[k])
+                    if dfs(k + 1, j, diff + num):
+                        return True
+                return False
+
+            if j < m and s2[j].isdigit():          # read a number in s2
+                num = 0
+                for k in range(j, min(m, j + 3)):
+                    if not s2[k].isdigit():
+                        break
+                    num = num * 10 + int(s2[k])
+                    if dfs(i, k + 1, diff - num):
+                        return True
+                return False
+
+            # both current characters are letters (or a string has ended)
+            if diff > 0:                           # s1 is ahead, s2 catches up
+                return j < m and dfs(i, j + 1, diff - 1)
+            if diff < 0:                           # s2 is ahead, s1 catches up
+                return i < n and dfs(i + 1, j, diff + 1)
+            return i < n and j < m and s1[i] == s2[j] and dfs(i + 1, j + 1, 0)
+
+        return dfs(0, 0, 0)
