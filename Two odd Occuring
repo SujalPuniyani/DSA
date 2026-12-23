@@ -1,0 +1,16 @@
+class Solution:
+    def twoOddNum(self, arr):
+        # code here
+        xor = 0
+        r1, r2 = 0, 0
+        for i in arr:
+            xor ^= i
+            
+        last_bit = xor & -xor
+        for i in arr:
+            if i & last_bit != 0:
+                r1 ^= i
+            else:
+                r2 ^= i
+        
+        return [max(r1, r2), min(r1, r2)]
