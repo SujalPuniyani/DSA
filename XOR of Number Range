@@ -1,0 +1,14 @@
+class Solution:
+    def findXOR(self, l: int, r: int) -> int:
+        # code here
+        return self.xor(l - 1) ^ self.xor(r)
+    def xor(self, n):
+        if n % 4 == 1:
+            return 1
+        elif n % 4 == 2:
+            return n + 1
+        elif n % 4 == 3:
+            return 0
+        else:
+            return n
+            
