@@ -1,0 +1,24 @@
+class Solution:
+    def checkSubsequenceSum(self, arr, k):
+        # code here
+        total = 0
+        def solve(index, total, subset):
+            if total == k:
+                return True
+            elif total > k:
+                return
+            if index >= len(arr):
+                return
+            subset.append(arr[index])
+            sumx = total + arr[index]
+            if solve(index + 1, sumx, subset):
+                return True
+            e = subset.pop()
+            sumx = sumx - e
+            if solve(index + 1, sumx, subset):
+                return True
+            
+            return False
+            
+        return solve(0, 0, [])
+        
