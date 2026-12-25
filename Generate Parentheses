@@ -1,0 +1,25 @@
+class Solution:
+    def generateParenthesis(self, n: int) -> list[str]:
+        brackets = [""] * (2*n)
+        result = []
+        
+        def solve(index, total, brackets, result):
+            Sum = 0
+            if index >= len(brackets):
+                if total == 0:
+                    result.append("".join(brackets))
+                return
+            if total > len(brackets) // 2:
+                return 
+            if total < 0:
+                return 
+            
+            brackets[index] = '('
+            Sum = total + 1
+            solve(index + 1, Sum, brackets, result)
+            brackets[index] = ')'
+            Sum = total - 1
+            solve(index + 1, Sum, brackets, result)
+        
+        solve(0, 0, brackets, result)
+        return result
