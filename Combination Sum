@@ -1,0 +1,21 @@
+class Solution:
+    def combinationSum(self, candidates: list[int], target: int) -> list[list[int]]:
+        result = []
+        
+        def solve(index, total, subset):
+            if index >= len(candidates):
+                return
+            if total == target:
+                result.append(subset.copy())
+                return
+            elif total > target:
+                return
+            subset.append(candidates[index])
+            Sum = total + candidates[index]
+            solve(index, Sum, subset)
+            Sum = total
+            subset.pop()
+            solve(index + 1, Sum, subset)
+        
+        solve(0, 0, [])
+        return result
