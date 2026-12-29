@@ -1,0 +1,17 @@
+class Solution:
+	def subsetSums(self, arr):
+		# code here
+		result = []
+		
+		def solve(index, total):
+		    if index >= len(arr):
+		        result.append(total)
+		        return 
+		    
+            Sum = total + arr[index]
+		    solve(index + 1, Sum)
+		    Sum = total
+		    solve(index + 1, Sum)
+	    
+	    solve(0, 0)
+	    return result
