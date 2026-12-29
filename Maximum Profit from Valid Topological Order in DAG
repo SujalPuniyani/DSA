@@ -1,0 +1,25 @@
+from typing import List
+import numpy as np
+
+class Solution:
+    def maxProfit(self, n: int, edges: List[List[int]], score: List[int]) -> int:
+        need = [0] * n                      # prerequisites of each node, as a bitmask
+        for u, v in edges:
+            need[v] |= 1 << u
+
+        size = np.zeros(1, dtype=np.int8)   # size[mask] = number of set bits
+        for _ in range(n):
+            size = np.concatenate((size, size + 1))
+
+        dp = np.full(1 << n, -1, dtype=np.int64)   # -1 means unreachable
+        dp[0] = 0
+
+        for k in range(n):
+            masks = np.flatnonzero((size == k) & (dp >= 0))
+            for v in range(n):
+                ok = ((masks & (1 << v)) == 0) & ((masks & need[v]) == need[v])
+                cur = masks[ok]
+                nxt = cur | (1 << v)
+                dp[nxt] = np.maximum(dp[nxt], dp[cur] + score[v] * (k + 1))
+
+        return int(dp[-1])
