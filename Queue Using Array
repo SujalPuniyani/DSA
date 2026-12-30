@@ -1,0 +1,36 @@
+class MyQueue:
+    def __init__(self, n: int) -> None:
+        # code here
+        self.items = []
+        self.n = n
+        
+    def isEmpty(self) -> bool:
+        # code here
+        return len(self.items)== 0
+        
+    def isFull(self) -> bool:
+        # code here
+        return len(self.items) == self.n
+        
+    def enqueue(self, x: int) -> None:
+        # code here
+        if not self.isFull():
+            self.items.append(x)
+        
+    def dequeue(self) -> None:
+        # code here
+        if self.isEmpty():
+            return -1
+        return self.items.pop(0)
+        
+    def getFront(self) -> int:
+        # code here
+        if self.isEmpty():
+            return -1
+        return self.items[0]
+        
+    def getRear(self) -> int:
+        # code here
+        if self.isEmpty():
+            return -1
+        return self.items[-1]
