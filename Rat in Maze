@@ -1,0 +1,40 @@
+class Solution:
+    def ratInMaze(self, maze: list[list[int]]) -> list[str]:
+        # code here
+        n = len(maze)
+        result = []
+        visit = [[0] * n for _ in range(n)]
+        
+        def solve(i, j, move):
+            if i == n-1 and j == n-1:
+                result.append(move)
+                return
+            
+            #Down
+            if i + 1 < n and not visit[i + 1][j] and maze[i + 1][j] == 1:
+                visit[i][j] = 1
+                solve(i + 1, j, move + "D")
+                visit[i][j] = 0
+            
+            #Left
+            if j - 1 >= 0 and not visit[i][j - 1] and maze[i][j - 1] == 1:
+                visit[i][j] = 1
+                solve(i, j - 1, move + "L")
+                visit[i][j] = 0
+            
+            #Right
+            if j + 1 < n and not visit[i][j + 1] and maze[i][j + 1] == 1:
+                visit[i][j] = 1
+                solve(i, j + 1, move + "R")
+                visit[i][j] = 0
+            
+            #Up
+            if i - 1 >= 0 and not visit[i - 1][j] and maze[i - 1][j] == 1:
+                visit[i][j] = 1
+                solve(i - 1, j, move + "U")
+                visit[i][j] = 0
+                
+        
+        if maze[0][0] == 1:
+            solve(0, 0, "")
+        return result
