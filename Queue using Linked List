@@ -1,0 +1,49 @@
+''' Structure of Linked List Node
+class Node:
+    def __init__(self, val):
+        self.data = val
+        self.next = None
+'''
+
+class myQueue:
+    def __init__(self):
+        # Initialize your data members
+        self.head = None
+        self.tail = None
+        self.count = 0
+
+    def isEmpty(self):
+        # Return True if queue is empty, else False
+        return not self.head
+        
+    def enqueue(self, x):
+        # Add element x to the rear
+        new_node = Node(x)
+        if not self.head:
+            self.head = self.tail = new_node
+        else:
+            self.tail.next = new_node
+            self.tail = new_node
+        
+        self.count += 1
+        
+    def dequeue(self):
+        # Remove the front element
+        if self.isEmpty():
+            return -1
+        if self.head == self.tail:
+            self.head = self.tail = None
+        else:
+            self.head = self.head.next
+        self.count -= 1
+
+    def getFront(self):
+        # Return front element
+        # return -1 if empty
+        if self.isEmpty():
+            return -1
+        return self.head.data
+        
+    def size(self):
+        # Return current size
+        return self.count
