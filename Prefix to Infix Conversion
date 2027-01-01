@@ -1,0 +1,18 @@
+class Solution:
+    def preToInfix(self, s):
+        # code here
+        stack = []
+        
+        for i in range(len(s) - 1, -1, -1):
+            if s[i].isalnum():
+                stack.append(s[i])
+            
+            else:
+                operand1 = stack.pop()
+                operand2 = stack.pop()
+                
+                new_exp = f"({operand1}{s[i]}{operand2})"
+                stack.append(new_exp)
+            
+        return stack[0]
+        
