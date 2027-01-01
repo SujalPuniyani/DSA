@@ -1,0 +1,17 @@
+class Solution:
+    def postToInfix(self, s):
+        # code here
+        stack = []
+        
+        for ch in s:
+            if ch.isalnum():
+                stack.append(ch)
+            else:
+                operand2 = stack.pop()
+                operand1 = stack.pop()
+                
+                new_exp = f"({operand1}{ch}{operand2})"
+                
+                stack.append(new_exp)
+                
+        return stack[0]
