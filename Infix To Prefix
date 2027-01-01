@@ -1,0 +1,50 @@
+class Solution:
+    def precedence(self, x):
+        if x == "^":
+            return 3
+        elif x == "*" or x == "/":
+            return 2
+        elif x == "+" or x == "-":
+            return 1
+        else:
+            return 0
+            
+    def infixToPrefix(self, s):
+        #code here
+        s = s[::-1]
+        s = s.replace("(", "temp").replace(")", "(").replace("temp", ")")
+        stack = []
+        result = []
+        
+        for ch in s:
+            
+            
+            if ch.isalnum():
+                result.append(ch)
+        
+            elif ch == "(":
+                stack.append(ch)
+            
+            elif ch == ")": 
+                while stack and stack[-1] != "(":
+                    result.append(stack.pop())
+                stack.pop()
+            
+            else:
+                if ch == "^":
+                    while stack and self.precedence(stack[-1]) >= self.precedence(ch):   # >= only for ^
+                        result.append(stack.pop())
+                        
+                else:
+                    while stack and self.precedence(stack[-1]) > self.precedence(ch):
+                        result.append(stack.pop())
+                        
+                stack.append(ch)
+        
+        while stack:
+            result.append(stack.pop())
+        
+        return "".join(result[::-1])
+                
+                
+                
